@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tiago Elétrica - Serviços de elétrica, hidráulica e instalações em geral em Pinhais, PR">
+    <meta name="keywords" content="eletricista, elétrica, hidráulica, ar condicionado, chuveiro a gás, Pinhais">
+    <title>Tiago Elétrica - Serviços de Elétrica e Hidráulica em Geral</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d97706;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                opacity: 0.4;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        /* Smooth transitions */
+        button, a {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <!-- Top Bar -->
+        <div class="bg-amber-500 text-slate-900 py-2 px-4">
+            <div class="container mx-auto flex justify-between items-center text-sm font-medium">
+                <div class="flex items-center gap-4">
+                    <a href="tel:+5541996713698" class="flex items-center gap-2 hover:text-white transition-colors">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">(41) 99671-3698</span>
+                    </a>
+                    <a href="mailto:iglesiasnovo@hotmail.com" class="flex items-center gap-2 hover:text-white transition-colors">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">iglesiasnovo@hotmail.com</span>
+                    </a>
+                </div>
+                <span class="text-xs sm:text-sm">Segunda a Sábado: 8h às 18h</span>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <div class="bg-slate-900/95 backdrop-blur-md">
+            <div class="container mx-auto px-4">
+                <nav class="flex items-center justify-between py-4">
+                    <!-- Logo -->
+                    <div>
+                        <h1 class="text-4xl font-bold text-white">Tiago Elétrica</h1>
+                    </div>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex items-center gap-6">
+                        <a href="#home" class="text-white hover:text-amber-400 transition-colors font-medium">Início</a>
+                        <a href="#about" class="text-white hover:text-amber-400 transition-colors font-medium">Sobre</a>
+                        <a href="#services" class="text-white hover:text-amber-400 transition-colors font-medium">Serviços</a>
+                        <a href="#contact" class="text-white hover:text-amber-400 transition-colors font-medium">Contato</a>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden text-white">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu -->
+                <div id="mobile-menu" class="hidden md:hidden py-4 bg-slate-800/95 backdrop-blur-md rounded-lg mb-4">
+                    <div class="flex flex-col gap-4 px-4">
+                        <a href="#home" class="text-white hover:text-amber-400 transition-colors font-medium text-left py-2">Início</a>
+                        <a href="#about" class="text-white hover:text-amber-400 transition-colors font-medium text-left py-2">Sobre</a>
+                        <a href="#services" class="text-white hover:text-amber-400 transition-colors font-medium text-left py-2">Serviços</a>
+                        <a href="#contact" class="text-white hover:text-amber-400 transition-colors font-medium text-left py-2">Contato</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-slate-900/90 z-10"></div>
+            <img
+                src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e"
+                alt="Tiago Elétrica"
+                class="w-full h-full object-cover"
+            />
+        </div>
+
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 z-10">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl animate-pulse-glow"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse-glow"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="container mx-auto px-4 z-20 relative">
+            <div class="max-w-4xl">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-500/30 text-amber-400 px-4 py-2 rounded-full mb-6 backdrop-blur-sm">
+                    <span class="w-2 h-2 bg-amber-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm font-semibold">Atendimento Rápido e Profissional</span>
+                </div>
+
+                <!-- Main Heading -->
+                <h2 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                    Serviços de Elétrica e Hidráulica em Geral
+                </h2>
+
+                <!-- Subtitle -->
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl">
+                    Realizo serviços de elétrica, hidráulica e instalações em geral, com rapidez, segurança e qualidade
+                </p>
+
+                <!-- Features List -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg p-3 text-center">
+                        <p class="text-white font-semibold text-sm">Elétrica</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg p-3 text-center">
+                        <p class="text-white font-semibold text-sm">Ar Condicionado</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg p-3 text-center">
+                        <p class="text-white font-semibold text-sm">Hidráulica</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg p-3 text-center">
+                        <p class="text-white font-semibold text-sm">Chuveiro a Gás</p>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me/5541996713698?text=Olá! Gostaria de solicitar um orçamento."
+                       target="_blank"
+                       class="inline-flex items-center justify-center bg-amber-500 text-slate-900 hover:bg-amber-400 font-bold text-lg px-8 py-4 rounded-lg transition-all group">
+                        Falar no WhatsApp
+                        <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="tel:+5541996713698"
+                       class="inline-flex items-center justify-center border-2 border-white text-white hover:bg-white hover:text-slate-900 font-bold text-lg px-8 py-4 rounded-lg transition-all">
+                        <i data-lucide="phone" class="mr-2 w-5 h-5"></i>
+                        Ligar Agora
+                    </a>
+                </div>
+
+                <!-- Trust Indicators -->
+                <div class="flex flex-wrap items-center gap-6 mt-12 text-gray-300">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <span class="font-semibold">Avaliação 5.0</span>
+                    </div>
+                    <div class="w-px h-6 bg-gray-600"></div>
+                    <div>
+                        <span class="font-semibold">+500 Clientes Satisfeitos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center mb-16">
+                    <div class="inline-block bg-amber-500/10 text-amber-600 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                        Por que escolher a Tiago Elétrica?
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+                        Qualidade e Compromisso com Você
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Somos especialistas em soluções elétricas e hidráulicas, oferecendo serviços com segurança, rapidez e garantia
+                    </p>
+                </div>
+
+                <!-- Differentials Grid -->
+                <div class="grid md:grid-cols-3 gap-6 mb-16">
+                    <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 group border border-gray-100 hover:border-amber-500">
+                        <div class="bg-amber-500/10 w-14 h-14 rounded-lg flex items-center justify-center mb-4 group-hover:bg-amber-500 transition-colors duration-300">
+                            <i data-lucide="shield" class="text-amber-600 group-hover:text-white transition-colors duration-300 w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Profissionais Qualificados</h3>
+                        <p class="text-gray-600">Equipe treinada e certificada para garantir serviços de qualidade</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 group border border-gray-100 hover:border-amber-500">
+                        <div class="bg-amber-500/10 w-14 h-14 rounded-lg flex items-center justify-center mb-4 group-hover:bg-amber-500 transition-colors duration-300">
+                            <i data-lucide="clock" class="text-amber-600 group-hover:text-white transition-colors duration-300 w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Atendimento Rápido</h3>
+                        <p class="text-gray-600">Agilidade no atendimento e execução dos serviços</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 group border border-gray-100 hover:border-amber-500">
+                        <div class="bg-amber-500/10 w-14 h-14 rounded-lg flex items-center justify-center mb-4 group-hover:bg-amber-500 transition-colors duration-300">
+                            <i data-lucide="dollar-sign" class="text-amber-600 group-hover:text-white transition-colors duration-300 w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Preço Justo</h3>
+                        <p class="text-gray-600">Orçamento transparente sem custos ocultos</p>
+                    </div>
+                </div>
+
+                <!-- About Content -->
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <img
+                            src="https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg"
+                            alt="Profissional trabalhando"
+                            class="rounded-2xl shadow-2xl w-full h-auto"
+                        />
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold text-slate-900 mb-6">
+                            Experiência e Profissionalismo a Seu Serviço
+                        </h3>
+                        <p class="text-gray-700 text-lg mb-4">
+                            A <span class="font-bold text-amber-600">Tiago Elétrica</span> é referência em serviços elétricos e hidráulicos na região de Pinhais. Com anos de experiência no mercado, nossa equipe é especializada em oferecer soluções completas para residências e empresas.
+                        </p>
+                        <p class="text-gray-700 text-lg mb-6">
+                            Trabalhamos com compromisso, pontualidade e transparência, garantindo a satisfação total de nossos clientes em cada serviço realizado.
+                        </p>
+
+                        <!-- Stats -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gray-200">
+                            <div>
+                                <p class="text-3xl font-bold text-amber-600">500+</p>
+                                <p class="text-sm text-gray-600 font-medium">Clientes Atendidos</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-amber-600">5.0</p>
+                                <p class="text-sm text-gray-600 font-medium">Avaliação Média</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-amber-600">100%</p>
+                                <p class="text-sm text-gray-600 font-medium">Garantia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center mb-16">
+                    <div class="inline-block bg-amber-500/10 text-amber-600 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                        Nossos Serviços
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+                        Soluções Completas para Sua Necessidade
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Oferecemos uma gama completa de serviços com qualidade profissional e preço justo
+                    </p>
+                </div>
+
+                <!-- Services Grid -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Service 1: Elétrica -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-amber-500 group">
+                        <div class="relative h-64 overflow-hidden">
+                            <img
+                                src="https://images.pexels.com/photos/5691589/pexels-photo-5691589.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+                                alt="Serviços Elétricos"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4">
+                                <div class="bg-amber-500 p-3 rounded-lg">
+                                    <i data-lucide="zap" class="text-slate-900 w-8 h-8"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-amber-500/10 text-amber-700 px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                                Serviço Profissional
+                            </span>
+                            <h3 class="text-2xl font-bold text-slate-900 mb-3">Serviços Elétricos</h3>
+                            <p class="text-gray-600 mb-4">
+                                Instalações elétricas residenciais e comerciais, manutenção preventiva e corretiva, troca de disjuntores e quadros elétricos.
+                            </p>
+                            <ul class="space-y-2">
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Instalação elétrica completa</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Manutenção preventiva</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Troca de disjuntores</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Modernização de quadros</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Detecção de falhas</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Service 2: Ar Condicionado -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-amber-500 group">
+                        <div class="relative h-64 overflow-hidden">
+                            <img
+                                src="https://images.pexels.com/photos/7347538/pexels-photo-7347538.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+                                alt="Instalação de Ar Condicionado"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4">
+                                <div class="bg-amber-500 p-3 rounded-lg">
+                                    <i data-lucide="wind" class="text-slate-900 w-8 h-8"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-amber-500/10 text-amber-700 px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                                Serviço Profissional
+                            </span>
+                            <h3 class="text-2xl font-bold text-slate-900 mb-3">Instalação de Ar Condicionado</h3>
+                            <p class="text-gray-600 mb-4">
+                                Instalação, manutenção e reparo de sistemas de ar condicionado residenciais e comerciais de todas as marcas.
+                            </p>
+                            <ul class="space-y-2">
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Instalação profissional</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Manutenção preventiva</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Limpeza e higienização</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Recarga de gás</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Todas as marcas</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Service 3: Hidráulica -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-amber-500 group">
+                        <div class="relative h-64 overflow-hidden">
+                            <img
+                                src="https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+                                alt="Serviços Hidráulicos"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4">
+                                <div class="bg-amber-500 p-3 rounded-lg">
+                                    <i data-lucide="droplet" class="text-slate-900 w-8 h-8"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-amber-500/10 text-amber-700 px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                                Serviço Profissional
+                            </span>
+                            <h3 class="text-2xl font-bold text-slate-900 mb-3">Serviços Hidráulicos</h3>
+                            <p class="text-gray-600 mb-4">
+                                Instalação e manutenção de sistemas hidráulicos, detecção de vazamentos, desentupimento e reparos em geral.
+                            </p>
+                            <ul class="space-y-2">
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Instalação hidráulica</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Detecção de vazamentos</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Desentupimento</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Troca de registros</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Reparo de tubulações</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Service 4: Chuveiro a Gás -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-amber-500 group">
+                        <div class="relative h-64 overflow-hidden">
+                            <img
+                                src="https://images.pexels.com/photos/5691536/pexels-photo-5691536.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+                                alt="Chuveiro a Gás"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4">
+                                <div class="bg-amber-500 p-3 rounded-lg">
+                                    <i data-lucide="flame" class="text-slate-900 w-8 h-8"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-amber-500/10 text-amber-700 px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                                Serviço Profissional
+                            </span>
+                            <h3 class="text-2xl font-bold text-slate-900 mb-3">Chuveiro a Gás</h3>
+                            <p class="text-gray-600 mb-4">
+                                Instalação e manutenção de aquecedores e chuveiros a gás com total segurança e garantia de qualidade.
+                            </p>
+                            <ul class="space-y-2">
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Instalação segura</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Manutenção especializada</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Conversão de sistema</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Detecção de vazamentos</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="text-amber-500 w-5 h-5"></i>
+                                    <span>Todas as marcas</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-900 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-6xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center mb-16">
+                    <div class="inline-block bg-amber-500/20 text-amber-400 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                        Entre em Contato
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                        Fale Conosco
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        Estamos prontos para atender você! Entre em contato pelos nossos canais de atendimento.
+                    </p>
+                </div>
+
+                <!-- Contact Cards Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Phone Card -->
+                    <div class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/10 transition-all duration-300">
+                        <div class="text-center">
+                            <div class="bg-amber-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 hover:bg-amber-500 transition-colors duration-300">
+                                <i data-lucide="phone" class="text-amber-400 w-7 h-7"></i>
+                            </div>
+                            <h3 class="font-bold text-white mb-2 text-lg">Telefone</h3>
+                            <a href="tel:+5541996713698" class="text-gray-300 hover:text-amber-400 transition-colors text-sm">
+                                (41) 99671-3698
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Email Card -->
+                    <div class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/10 transition-all duration-300">
+                        <div class="text-center">
+                            <div class="bg-amber-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 hover:bg-amber-500 transition-colors duration-300">
+                                <i data-lucide="mail" class="text-amber-400 w-7 h-7"></i>
+                            </div>
+                            <h3 class="font-bold text-white mb-2 text-lg">E-mail</h3>
+                            <a href="mailto:iglesiasnovo@hotmail.com" class="text-gray-300 hover:text-amber-400 transition-colors text-sm break-all">
+                                iglesiasnovo@hotmail.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Location Card -->
+                    <div class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/10 transition-all duration-300">
+                        <div class="text-center">
+                            <div class="bg-amber-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 hover:bg-amber-500 transition-colors duration-300">
+                                <i data-lucide="map-pin" class="text-amber-400 w-7 h-7"></i>
+                            </div>
+                            <h3 class="font-bold text-white mb-2 text-lg">Localização</h3>
+                            <p class="text-gray-300 text-sm">Pinhais, PR</p>
+                        </div>
+                    </div>
+
+                    <!-- Hours Card -->
+                    <div class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/10 transition-all duration-300">
+                        <div class="text-center">
+                            <div class="bg-amber-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 hover:bg-amber-500 transition-colors duration-300">
+                                <i data-lucide="clock" class="text-amber-400 w-7 h-7"></i>
+                            </div>
+                            <h3 class="font-bold text-white mb-2 text-lg">Horário</h3>
+                            <p class="text-gray-300 text-sm">Segunda a Sábado: 8h às 18h</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white border-t border-slate-800">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-400 text-sm">
+                    © <span id="year"></span> Tiago Elétrica. Todos os direitos reservados.
+                </p>
+
+                <div class="flex gap-4">
+                    <a href="#" class="bg-slate-800 p-2 rounded-lg hover:bg-amber-500 transition-colors duration-300">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="bg-slate-800 p-2 rounded-lg hover:bg-amber-500 transition-colors duration-300">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="bg-slate-800 p-2 rounded-lg hover:bg-amber-500 transition-colors duration-300">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5541996713698?text=Olá! Gostaria de solicitar um orçamento."
+       target="_blank"
+       class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all hover:scale-110 z-50">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 20) {
+                header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
